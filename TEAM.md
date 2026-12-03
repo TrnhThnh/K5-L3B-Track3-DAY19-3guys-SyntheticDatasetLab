@@ -7,9 +7,9 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 ## Thông tin nhóm
 
 - Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
+- Lớp: `L3B`
 - Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Task nhóm chọn: Xếp lịch học theo khung giờ cho phép và thứ tự tiên quyết.
 
 ## Thành viên
 
@@ -23,24 +23,28 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
-|   2 |           |      |     |
-|   3 |           |      |     |
+|   1 |           |      | Environment |
+|   2 |           |      | Verifier |
+|   3 | Dương Minh Chiến | 2A202603921 | Dataset và README |
 
 ## Cá nhân
 
-Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
+Thay tiêu đề của mỗi mục bằng họ tên không dấu và MSSV (ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## Environment
 
-### Phần việc phụ trách
+Sinh đề từ seed và tạo lịch tham chiếu hợp lệ. Prompt chứa các buổi học, khung giờ cho phép và cặp tiên quyết. Environment nhận một lần nộp sau mỗi lần reset.
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Bằng chứng ở [env.py](env.py), commit `69f5196`. Dùng `python env.py 19` để xem đề và `python env.py 19 --reference` để xem lịch tham chiếu. Các seed 0, 19 và 42 đã được chấm bằng lịch tham chiếu trong bộ kiểm thử.
 
-### Đóng góp cụ thể
+## Verifier
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+Chấm định dạng JSON, ID buổi học, khung giờ cho phép, trùng giờ và thứ tự tiên quyết. Ca kiểm thử có hai khóa `A` bị chấm FAIL với lý do `invalid JSON: duplicate JSON key: A`.
 
-### Bằng chứng
+Bằng chứng ở [verifier.py](verifier.py) và [tests/test_verifier.py](tests/test_verifier.py), commit `b4e2316`. Chạy `python -m unittest discover -s tests -v` để kiểm lại.
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+## DuongMinhChien-2A202603921
+
+Tích hợp Ollama với environment và verifier, lưu log theo lượt và lọc mẫu PASS. Batch thực tế gọi model 12 lần, sinh 12 output, giữ 5 mẫu, loại 7 mẫu và có 0 lỗi gọi model. Các mẫu bị loại có lý do ghi trong log, chẳng hạn trùng giờ hoặc dùng khung giờ ngoài danh sách cho phép. Dùng Codex để hỗ trợ viết runner, kiểm thử và tài liệu.
+
+Bằng chứng ở [generate.py](generate.py), [data/batch-01](data/batch-01) và [README.md](README.md). Chạy `python generate.py filter data/batch-01/raw.jsonl` để đếm lại và xuất bộ dữ liệu từ log.
