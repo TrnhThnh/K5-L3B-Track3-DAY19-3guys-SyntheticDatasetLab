@@ -31,6 +31,6 @@ python -m unittest discover -s tests -v
 
 Lệnh `run` cần một thư mục đầu ra mới và thực hiện cả sinh, chấm, lọc. Lệnh `filter` dùng verdict đã ghi trong log để tạo lại các file lọc và [bảng đếm](data/batch-01/summary.json). `generated = PASS + FAIL` và `calls = generated + ERROR`. Lượt lỗi gọi model được ghi là ERROR trong log, còn nội dung model trả về sai định dạng được chấm FAIL.
 
-**Giới hạn.** Batch chỉ dùng một model và bốn đề nhỏ. Các lượt có thể sinh trùng lịch và được thống kê theo lượt. Cùng seed tái tạo đề, còn output có thể thay đổi khi gọi model lại. Chưa thử model khác hay dùng dữ liệu để huấn luyện. Dùng Codex để hỗ trợ viết runner, kiểm thử và tài liệu.
+**Giới hạn.** Batch chỉ dùng một model và bốn đề nhỏ. Các lượt có thể sinh trùng lịch và được thống kê theo lượt. Cùng seed tái tạo đề, còn output có thể thay đổi khi gọi model lại. Chưa thử model khác hay dùng dữ liệu để huấn luyện. Dùng Codex để hỗ trợ viết environment, runner, kiểm thử và tài liệu.
 
 [Thông tin nhóm](TEAM.md) · [Rubric](RUBRIC.md) · [Guide LAB 19](guide/index.html)
